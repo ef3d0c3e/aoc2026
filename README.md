@@ -4,3 +4,4 @@ Advent Of Code using only DSLs!
  * Day 2: [Verilog](./02)
  * Day 3: [Prolog](./03)
  * Day 4: [PCRE](./04)
+ * Day 5: [AWK](./05)
