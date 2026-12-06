@@ -1,0 +1,47 @@
+BEGIN {
+	graph_t g = graph("g", "US");
+	string s, t[int];
+	int i, k, n, f = openF(ARGV[0], "r"), d[node_t], a[node_t], T[int];
+	node_t v, w, r[int], P[int];
+	edge_t e;
+	while ((s = readL(f)) != "")
+		for (n = tokens(s, t, "-,\n"), i = 1; i < n; i++) edge(node(g, t[0]), node(g, t[i]), "");
+
+	/* Part 1 */
+	if (ARGV[1] == "1") {
+		while (nNodes(g) > 1) {
+			for (k = 0, v = fstnode(g); v; v = nxtnode(v)) if (v.degree < 4) r[k++] = v;
+			if (k == nNodes(g)) break;
+			while (k) delete(g, r[--k]);
+		}
+		for (v = fstnode(g); v; v = nxtnode(v)) print(v.name);
+		exit(0);
+	}
+
+	/* Part 2 */
+	int N = sqrt(nNodes(g)) - 1;
+	void bfs(node_t s0) {
+		unset(d); d[s0] = 0; r[0] = s0;
+		for (i = 0, k = 1; i < k; i++)
+			for (v = r[i], e = fstedge(v); e; e = nxtedge(e, v))
+				if (!((w = opp(e, v)) in d)) { d[w] = d[v] + 1; r[k++] = w; }
+	}
+	for (v = fstnode(g); v.degree != 2; v = nxtnode(v));
+	bfs(v);
+	for (v = fstnode(g); v; v = nxtnode(v)) a[v] = d[v];
+	for (v = fstnode(g); v.degree != 2 || a[v] != N; v = nxtnode(v));
+	bfs(v);
+	int tf(int k, node_t u, int c) {
+		return (((c ^ (k >> 2)) ? a[u] + d[u] - N : a[u] - d[u] + N) / 2) * (((k >> c) & 1) ? -1 : 1);
+	}
+	for (i = 0; i < 3; i++) {
+		tokens(ARGV[2 + i], t, ",");
+		T[2 * i] = (int)t[0]; T[2 * i + 1] = (int)t[1];
+		P[i] = isNode(g, sprintf("%d", i + 1));
+	}
+	for (v = isNode(g, ARGV[5]), k = 0; k < 8; k++) {
+		for (n = 1, i = 2; i < 6; i++) if (tf(k, P[i / 2], i % 2) - tf(k, P[0], i % 2) != T[i] - T[i % 2]) n = 0;
+		if (n) { printf("%d,%d\n", tf(k, v, 0) - tf(k, P[0], 0) + T[0], tf(k, v, 1) - tf(k, P[0], 1) + T[1]); exit(0); }
+	}
+	exit(1);
+}
