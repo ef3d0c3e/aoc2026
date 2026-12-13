@@ -8,3 +8,4 @@ Advent Of Code using only DSLs!
  * Day 6: [gvpr](./06)
  * Day 7: [nix](./07)
  * Day 8: [m4](./08)
+ * Day 9: [jq](./09)
