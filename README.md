@@ -7,3 +7,4 @@ Advent Of Code using only DSLs!
  * Day 5: [AWK](./05)
  * Day 6: [gvpr](./06)
  * Day 7: [nix](./07)
+ * Day 8: [m4](./08)
